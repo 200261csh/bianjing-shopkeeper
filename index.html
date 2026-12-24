@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>汴京小掌柜</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 开场引导屏 ===== -->
+  <section id="start-screen" class="screen">
+    <div class="scroll-panel">
+      <h1 class="game-title">汴京小掌柜</h1>
+      <p class="game-subtitle">—— 三十六旬 · 市井经营 ——</p>
+      <div class="intro-text">
+        <p>北宋宣和年间，汴河穿城，虹桥跨水。你接手了一间濒临冷清的老字号「泉肆」，</p>
+        <p>柜上只剩一串铜钱和一册旧账。父辈留下一句叮嘱——</p>
+        <p class="quote">「泉为财，亦为险。」</p>
+        <p>一年之内，把铺子撑起来：进货卖货、算账记账、应对税赋与灾异，</p>
+        <p>在「多赚一点」与「守得住信誉」之间反复抉择。</p>
+      </div>
+      <button id="btn-start" class="ink-btn">接 手 铺 子</button>
+      <p class="hint">提示：掷骰走格，落格抉择，三十六旬后见分晓。</p>
+    </div>
+  </section>
+
+  <!-- ===== 游戏主界面 ===== -->
+  <section id="game-screen" class="screen hidden">
+    <!-- 顶部数值 HUD -->
+    <header id="hud">
+      <div class="hud-item" data-stat="xun"><span class="hud-label">旬</span><span class="hud-val" id="stat-xun">1</span><span class="hud-sub">/ 36</span></div>
+      <div class="hud-item" data-stat="cash"><span class="hud-label">现钱</span><span class="hud-val" id="stat-cash">150</span><span class="hud-sub">贯</span></div>
+      <div class="hud-item" data-stat="zihao"><span class="hud-label">字号</span><span class="hud-val" id="stat-zihao">0</span></div>
+      <div class="hud-item" data-stat="shangyu"><span class="hud-label">商誉</span><span class="hud-val" id="stat-shangyu">60</span></div>
+      <div class="hud-item" data-stat="inflow"><span class="hud-label">旬入</span><span class="hud-val" id="stat-inflow">4</span></div>
+      <div class="hud-item" data-stat="expense"><span class="hud-label">家计</span><span class="hud-val" id="stat-expense">8</span></div>
+    </header>
+
+    <!-- 主游戏区 -->
+    <main id="play-area">
+      <!-- 棋盘 -->
+      <div id="board-container">
+        <canvas id="board" width="760" height="620"></canvas>
+        <div id="dice-box">
+          <div id="dice" class="dice idle">?</div>
+        </div>
+      </div>
+
+      <!-- 侧边面板：NPC对话 + 操作 + 账簿 -->
+      <aside id="side-panel">
+        <div id="npc-area">
+          <div id="npc-portrait" class="npc-portrait"></div>
+          <div id="npc-name" class="npc-name">周伯</div>
+        </div>
+        <div id="dialog-box" class="dialog-box">铺子交给你了。先学会算清进出账，别学你爹当年只想着翻本。</div>
+        <div id="action-buttons">
+          <button id="btn-roll" class="ink-btn">掷 骰 行 进</button>
+          <button id="btn-rest" class="ink-btn ghost">歇 一 旬</button>
+        </div>
+        <div id="ledger-wrap">
+          <div class="ledger-title">账 簿</div>
+          <ul id="ledger" class="ledger"></ul>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ===== 事件卡弹窗 ===== -->
+  <div id="event-modal" class="modal hidden">
+    <div class="event-card">
+      <div class="card-art" id="card-art"></div>
+      <div class="card-body">
+        <div class="card-tag" id="card-tag">经营抉择</div>
+        <h2 class="card-title" id="card-title">市集进货</h2>
+        <p class="card-scene" id="card-scene"></p>
+        <p class="card-dialog" id="card-dialog"></p>
+        <div class="card-options" id="card-options"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 浮动提示（数值变化 / 旬结算） ===== -->
+  <div id="toast-container"></div>
+
+  <!-- ===== 结局画面 ===== -->
+  <section id="ending-screen" class="screen hidden">
+    <div class="scroll-panel ending">
+      <h1 class="ending-title" id="ending-title">家业自立</h1>
+      <p class="ending-sub" id="ending-sub">—— 善贾掌柜 ——</p>
+      <p class="ending-desc" id="ending-desc"></p>
+      <div class="ending-stats" id="ending-stats"></div>
+      <button id="btn-restart" class="ink-btn">重 新 经 营</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- 脚本（普通 script，全局命名空间 BJ，双击即玩） -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
